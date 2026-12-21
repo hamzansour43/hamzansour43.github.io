@@ -451,3 +451,36 @@ html {scrollbar-color:#648069 #142c22}
   .modeled .block-caret:not([hidden]) {animation:none}
 }
 .notes .repo-list .pending-text {display:inline;float:none;font:inherit;color:transparent}
+
+.scope-track {display:contents}
+.short-intro .scope-track {display:block;height:calc(216svh - 43px)}
+.short-intro .studio {position:sticky;top:43px;min-height:0}
+.short-intro .story-stop {top:calc(216svh - 43px)}
+.short-intro .narration {padding-block:1rem}
+.notes footer .colophon {
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 1.4rem;
+  margin-top:2rem;border-top:1px dashed #73917c;padding-top:1rem;
+  color:#d8e4ce;font:1.25rem/1.2 var(--pixel)
+}
+.colophon span {margin-right:auto}
+.colophon a,.dest a {display:inline-flex;align-items:center;min-height:44px}
+.colophon a {color:var(--green)}
+@media(max-width:650px) {
+  .colophon span {width:100%}
+  .notes footer {margin-bottom:calc(1.6rem + env(safe-area-inset-bottom))}
+  .notes .dest {flex-wrap:wrap;gap:.25rem 1rem}
+  header nav a,header .mark {display:flex;align-items:center;min-height:43px}
+  .modeled .status {font-size:21px}
+  .modeled .shell,.modeled .reply {font-size:33px}
+  .modeled .cue,.studio .scope-reset {min-height:44px;font-size:1.25rem;align-content:center}
+  .staged .modeled .cue {opacity:1}
+  .staged .narration,.staged .project-copy {margin:36svh 5vw 0}
+  .staged .narration .about-story {padding-bottom:0}
+  .startup strong {font-size:2.5rem}
+  .startup .boot-title {font-size:1.35rem}
+}
+@media(pointer:coarse) {
+  .studio.can-turn::after {content:"Swipe sideways to rotate"}
+  .studio.can-turn .display {touch-action:pan-y pinch-zoom}
+  .studio .scope-reset {min-height:44px}
+}

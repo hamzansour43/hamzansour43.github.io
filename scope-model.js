@@ -267,7 +267,8 @@ window.createScopeModel = function createScopeModel(studio) {
   studio.addEventListener("pointerdown",event=>{
     if(current<.94||event.button!==0||event.target.closest("button,input,a,form"))return;
     if(drag || !event.isPrimary)return;
-    drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw:yawOffset,pitch:pitchOffset};
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw:yawOffset,pitch:pitchOffset,pending:event.pointerType==="touch"};
+    if(drag.pending)return;
     desiredYaw=yawOffset;
     desiredPitch=pitchOffset;
     studio.setPointerCapture(event.pointerId);
@@ -276,14 +277,24 @@ window.createScopeModel = function createScopeModel(studio) {
   });
   studio.addEventListener("pointermove",event=>{
     if(drag?.id!==event.pointerId)return;
+    if(drag.pending){
+      const dx=Math.abs(event.clientX-drag.x),dy=Math.abs(event.clientY-drag.y);
+      if(Math.max(dx,dy)<7)return;
+      if(dy>=dx){drag=null;return;}
+      drag.pending=false;
+      studio.setPointerCapture(event.pointerId);
+      studio.classList.add("turning");
+    }
     const sensitivity=Math.PI/Math.min(viewportWidth*.62,viewportHeight*.77);
     desiredYaw=drag.yaw-(event.clientX-drag.x)*sensitivity;
     desiredPitch=T.MathUtils.clamp(drag.pitch+(event.clientY-drag.y)*2.3/viewportHeight,-.2,.65);
     hint.hidden=false;schedule();
   });
-  studio.addEventListener("lostpointercapture",event=>{
+  function endDrag(event){
+    if(event.type==="lostpointercapture" && event.target!==studio)return;
     if(drag?.id===event.pointerId){drag=null;studio.classList.remove("turning");}
-  });
+  }
+  for(const type of ["pointerup","pointercancel","lostpointercapture"])studio.addEventListener(type,endDrag);
   const span=2*Math.tan(Math.PI/10);
   function render(time) {
     frame=0;
@@ -305,7 +316,7 @@ window.createScopeModel = function createScopeModel(studio) {
     studio.classList.toggle("can-turn",current>=.94);
     const w=studio.clientWidth,h=studio.clientHeight,a=w/h;
     viewportWidth=w;viewportHeight=h;
-    const density=Math.min(devicePixelRatio,1.75,Math.sqrt(1650000/(w*h)));
+    const density=Math.min(devicePixelRatio,1.75,Math.sqrt((w<=850?950000:1650000)/(w*h)));
     if(renderer.getPixelRatio()!==density) renderer.setPixelRatio(density);
     if(canvas.clientWidth!==w || canvas.width!==Math.floor(w*renderer.getPixelRatio()) || canvas.height!==Math.floor(h*renderer.getPixelRatio())) renderer.setSize(w,h,false);
     const stacked=w<=850;
@@ -354,7 +365,8 @@ window.createScopeModel = function createScopeModel(studio) {
     setView(next,reduced,callback){
       if(next===destination && instant===reduced && viewportWidth===studio.clientWidth &&
         viewportHeight===studio.clientHeight)return;
-      if(!drag && !hint.hidden && Math.abs(next-destination)>.05)resetOrbit();
+      if(drag && next!==destination)endDrag({pointerId:drag.id});
+      if(!hint.hidden && Math.abs(next-destination)>.05)resetOrbit();
       onSlide=callback;
       if(!viewportWidth || reduced || instant!==reduced){position=next;speed=0;}
       destination=next;

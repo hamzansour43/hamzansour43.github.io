@@ -107,8 +107,13 @@
   stage.addEventListener("pointerdown",finishStory);
   stage.addEventListener("focusin",finishStory);
   let staged=false;
+  const compact=matchMedia("(max-height: 620px), (max-width: 850px) and (max-height: 799px), (max-width: 365px)");
+  const track=studio.parentElement;
+  let shortIntro=false;
   function configureStage(){
-    staged=Boolean(model)&&!reduced.matches;
+    shortIntro=Boolean(model)&&!reduced.matches&&compact.matches;
+    staged=Boolean(model)&&!reduced.matches&&!shortIntro;
+    document.documentElement.classList.toggle("short-intro",shortIntro);
     document.documentElement.classList.toggle("staged",staged);
     work.id=staged?"repositories":"work";
     projects.forEach(project=>project.id=staged?"":project.dataset.slug);
@@ -120,6 +125,12 @@
   const header = document.querySelector("header");
   const links = [...header.querySelectorAll("nav a")];
   const sections = links.map(link => document.querySelector(link.hash));
+  compact.addEventListener("change",()=>{
+    configureStage();
+    sections[1]=document.getElementById("work");
+    queueNavigation();
+    refresh();
+  });
   reduced.addEventListener("change",()=>{
     sections[1]=document.getElementById("work");
     queueNavigation();
@@ -261,7 +272,9 @@
   function updateView() {
     const travel = Math.max(1, walk.offsetHeight - stage.offsetHeight);
     if (model) {
-      model.setView(staged ? clamp(scrollY / travel)*430 : 90,reduced.matches,showStory);
+      const position=shortIntro ? 90*clamp(scrollY/Math.max(1,track.offsetHeight-studio.offsetHeight))
+        : staged ? clamp(scrollY / travel)*430 : 90;
+      model.setView(position,reduced.matches,showStory);
       return;
     }
     const fraction=clamp(scrollY/(travel*.90));
