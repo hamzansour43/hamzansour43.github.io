@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hamzeh Al-Nsour’s engineering work in software, systems and PCB design.">
+<title>Hamzeh Al-Nsour · Engineering portfolio</title>
+<link rel="preload" href="VT323.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="retro.css">
+<script>
+  document.documentElement.classList.add("starting");
+  window.setTimeout(() => document.documentElement.classList.remove("starting"), 20000);
+</script>
+<script defer src="three.min.js"></script>
+<script defer src="scope-model.js"></script>
+<script defer src="project-art.js"></script>
+<script defer src="bench.js"></script>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="phosphor" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 .73
+                           0 0 0 0 1
+                           0 0 0 0 .59
+                           .29 .72 .07 0 -.065"/>
+    <feComponentTransfer>
+      <feFuncA type="discrete" tableValues="0 .13 .29 .46 .64 .83 1"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+<div class="startup" role="status"><div>
+<strong>HA / 02</strong><span class="boot-title">Oscilloscope</span>
+<p id="boot-message">Booting…</p>
+<div class="startup-line" aria-hidden="true"></div>
+</div></div>
+<a class="skip" href="#story">Skip to my story</a>
+<header><a class="mark" href="#top">HA<span> / </span><span class="brand-text">Engineering portfolio</span></a>
+<nav aria-label="Main navigation"><a href="#story">Story</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="walk" aria-labelledby="name">
+<div id="story" class="story-stop" tabindex="-1" aria-label="My story"></div>
+<div class="handoff">
+<div class="studio">
+<canvas class="scope-scene" aria-hidden="true"></canvas>
+<div class="instrument">
+<div class="side"></div><div class="lid"></div>
+<div class="face">
+<div class="glass">
+<div class="display"><div class="screen-content">
+<div class="status"><i></i> SIGNAL ACTIVE <span>AMMAN · JO</span></div>
+<div class="identity"><div><h1 id="name" aria-label="Hamzeh Al-Nsour"><b>Hamzeh</b><br><b>Al-Nsour<span>.</span></b></h1>
+<p class="role"><b>Project Engineer</b></p></div>
+<img class="portrait" src="portraits/scope-face.png" alt="Pixel portrait of Hamzeh Al-Nsour"></div>
+<canvas class="trace" aria-label="Oscilloscope signal trace"></canvas>
+<form class="shell"><label for="command">ha@bench <b>›</b></label><input id="command" autocomplete="off" spellcheck="false" maxlength="40" placeholder="type help" aria-label="Portfolio command"><span class="block-caret" aria-hidden="true"></span><button aria-label="Run command">↵</button></form>
+<output class="reply" aria-live="polite"></output></div>
+</div></div>
+<div class="controls"><b>HA / 02</b><small>OSCILLOSCOPE</small><span class="grille"></span><label>TIME / DIV</label><button type="button" class="dial" aria-label="Change waveform frequency"></button><label>CHANNEL</label><button type="button" class="channel" aria-label="Switch waveform channel">CH 1</button><div class="ports" aria-hidden="true">◉ ◉</div></div>
+</div></div>
+<a class="cue" href="#story">My story ↓</a>
+</div>
+<div class="notes narration">
+      <section class="about-story" aria-labelledby="story-title">
+        <div>
+          <p class="label">My story</p>
+          <h2 id="story-title">I like working where <em>software meets hardware.</em></h2>
+        </div>
+        <div class="story-prose">
+          <p>At Al-Balqa Applied University, I designed a circuit board for a robotics competition and built an app that uses AI to monitor plant growth.</p>
+          <p>At Umniah, I connected Linux systems and PostgreSQL databases to web interfaces through APIs. Today I’m a Project Engineer at Mass Smart Solutions in Amman.</p>
+          <nav class="story-paths" aria-label="Explore the work behind my story">
+            <a href="#plant-monitoring">Full-stack software</a>
+            <a href="#umniah">Systems &amp; DevOps</a>
+            <a href="#robofight">PCB design</a>
+          </nav>
+        </div>
+      </section>
+</div></div></section>
+<div class="notes">
+      <section id="work" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div class="projects">
+          <article class="project plant-project" id="plant-monitoring">
+            <div class="project-art plant" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none"><path d="M120 104V59m0 15c0-32 18-48 54-48 0 35-23 53-54 53m0-13c0-25-17-36-44-36 0 28 18 42 44 42M92 104h56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="62" r="53" stroke="currentColor" opacity=".25"/><path d="M35 62h30m110 0h30" stroke="currentColor" opacity=".55" stroke-dasharray="3 5"/></svg>
+            </div>
+            <div class="project-body">
+              <p class="label">Full-stack · AI integration</p>
+              <h3>Plant Growth Monitoring</h3>
+              <p>I built a full-stack application that uses AI to help automate and improve plant growing conditions.</p>
+              <details><summary>How I built it</summary><p>I worked across the interface and backend and integrated AI into the application. That gave me experience connecting the layers of a full-stack application around a practical growing problem.</p></details>
+            </div>
+          </article>
+          <article class="project circuit-project" id="robofight">
+            <div class="project-art circuit" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none"><rect x="60" y="18" width="120" height="84" rx="12" stroke="currentColor" opacity=".45"/><rect x="103" y="43" width="34" height="34" rx="5" stroke="currentColor" stroke-width="3"/><path d="M103 50H86L75 38m62 12h17l11-12m-62 32H86L75 82m62-12h17l11 12M120 43V29m0 48v14" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="75" cy="38" r="4"/><circle cx="165" cy="38" r="4"/><circle cx="75" cy="82" r="4"/><circle cx="165" cy="82" r="4"/><circle cx="120" cy="29" r="3"/><circle cx="120" cy="91" r="3"/></g></svg>
+            </div>
+            <div class="project-body">
+              <p class="label">Hardware · Robotics</p>
+              <h3>RoboFight PCB Design</h3>
+              <p>I designed a custom printed circuit board for a robotics competition entry.</p>
+              <details><summary>How I designed it</summary><p>I translated a hardware requirement into a manufacturable board layout and worked on circuit design and debugging under the competition deadline.</p></details>
+            </div>
+          </article>
+        </div>
+        <h3 class="subheading">More on GitHub</h3>
+        <ul class="repo-list">
+          <li><a href="https://github.com/hamzansour43/spotter-freight-rate-assessment">Spotter Freight Rate Assessment <span>Repository</span></a></li>
+          <li><a href="https://github.com/hamzansour43/Database-creation-1.0">Database Creation 1.0 <span>Repository</span></a></li>
+        </ul>
+      </section>
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience &amp; education</h2>
+        <div class="timeline">
+          <article id="mass">
+            <p class="label">Current role</p>
+            <h3>Project Engineer at <a href="https://www.we-mass.com/index.html">Mass Smart Solutions</a></h3>
+            <p>Mass Smart Solutions designs and integrates smart automation systems for homes and commercial spaces.</p>
+          </article>
+          <article id="umniah">
+            <p class="label">Feb–May 2026 · 14 weeks</p>
+            <h3>Technical Intern at Umniah</h3>
+            <ul>
+              <li>Configured and networked a Red Hat Linux VM in VirtualBox and managed users, permissions, and processes.</li>
+              <li>Administered PostgreSQL on a VM and a VPS, including schema design, roles, backups, restores, and basic query optimization.</li>
+              <li>Built Docker containers and explored Kubernetes orchestration.</li>
+              <li>Built Flask REST APIs backed by PostgreSQL, tested endpoints in Postman, and integrated them with browser-based interfaces using Git and GitHub for version control.</li>
+            </ul>
+          </article>
+          <article>
+            <p class="label">Class of 2026</p>
+            <h3>Al-Balqa Applied University</h3>
+            <p>B.Sc. in Electrical &amp; Computer Engineering</p>
+          </article>
+        </div>
+      </section>
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical skills</h2>
+        <dl class="skills">
+          <div><dt>Systems &amp; DevOps</dt><dd>Linux administration, VirtualBox, networking, Docker, Kubernetes fundamentals</dd></div>
+          <div><dt>Backend &amp; data</dt><dd>Python, Flask, REST APIs, Postman, PostgreSQL</dd></div>
+          <div><dt>Frontend &amp; version control</dt><dd>HTML, CSS, JavaScript, Git, GitHub</dd></div>
+          <div><dt>Hardware &amp; robotics</dt><dd>PCB design, electronics, embedded systems fundamentals</dd></div>
+          <div><dt>AI-assisted development</dt><dd>Prompt engineering, debugging, technical research</dd></div>
+          <div><dt>Languages</dt><dd>Arabic (native), English (fluent)</dd></div>
+        </dl>
+        <p class="certificate"><strong>Certification</strong> · PCB Design, TechBots</p>
+      </section>
+<footer id="contact"><h2>Get in touch.</h2><div class="dest"><a href="https://www.linkedin.com/in/hamzeh-a-b55337277/">LinkedIn ↗</a><a href="https://github.com/hamzansour43">GitHub ↗</a></div></footer>
+</div></main></body></html>
